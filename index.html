@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <title>Baby Shower de Samuel · Sábado 16 de Enero 2027</title>
+
+  <!-- Tipografías suaves y elegantes desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  
+</head>
+<body class="is-locked">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="vB4CFE0" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#D6E5EE"/><stop offset=".55" stop-color="#B4CFE0"/><stop offset="1" stop-color="#80919C"/></radialGradient><radialGradient id="v89A67F" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#BECEB9"/><stop offset=".55" stop-color="#89A67F"/><stop offset="1" stop-color="#64765D"/></radialGradient><radialGradient id="v8EA985" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#C1D0BC"/><stop offset=".55" stop-color="#8EA985"/><stop offset="1" stop-color="#677861"/></radialGradient><radialGradient id="v9BB892" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#C8D8C3"/><stop offset=".55" stop-color="#9BB892"/><stop offset="1" stop-color="#6F8269"/></radialGradient><radialGradient id="vA6C4D8" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#CEDFEA"/><stop offset=".55" stop-color="#A6C4D8"/><stop offset="1" stop-color="#768A97"/></radialGradient><radialGradient id="vB2CEDF" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#D5E4ED"/><stop offset=".55" stop-color="#B2CEDF"/><stop offset="1" stop-color="#7E909B"/></radialGradient><radialGradient id="v90AA8B" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#C2D0BF"/><stop offset=".55" stop-color="#90AA8B"/><stop offset="1" stop-color="#687965"/></radialGradient><radialGradient id="v9EB799" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#CAD7C7"/><stop offset=".55" stop-color="#9EB799"/><stop offset="1" stop-color="#71816E"/></radialGradient><radialGradient id="v8FA88B" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#C1CFBF"/><stop offset=".55" stop-color="#8FA88B"/><stop offset="1" stop-color="#677865"/></radialGradient><radialGradient id="eyeG"><stop offset=".4" stop-color="#8A5A2B"/><stop offset="1" stop-color="#2A1A10"/></radialGradient><pattern id="scales" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M0 2Q2.25 5 4.5 2M4.5 6Q6.75 9 9 6" fill="none" stroke="#1F2A1C" stroke-opacity=".17" stroke-width=".8"/><circle cx="6.8" cy="2" r=".7" fill="#FFF" fill-opacity=".4"/></pattern></defs></svg>
+  <button type="button" id="music-btn" class="music-btn" hidden>♪ Silenciar</button>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================
+       PANTALLA DE APERTURA (DINO SALIENDO DEL HUEVO)
+       ============================================ -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Invitación al baby shower de Samuel">
+    <!-- Detalles botánicos en esquinas -->
+    <svg class="intro-leaf-tl" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M-8 128 Q42 74 114 -6" stroke="#657E60" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M22 96 Q4 76 28 60 Q40 78 22 96 Z" fill="#8FA88B" fill-opacity="0.7" />
+      <path d="M50 66 Q30 44 56 30 Q68 50 50 66 Z" fill="#A6BDA1" fill-opacity="0.72" />
+      <path d="M36 82 Q60 92 70 68 Q48 64 36 82 Z" fill="#7E9879" fill-opacity="0.65" />
+      <path d="M74 42 Q94 52 104 28 Q84 24 74 42 Z" fill="#9BB397" fill-opacity="0.65" />
+    </svg>
+    <svg class="intro-leaf-br" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+      <path d="M-8 128 Q42 74 114 -6" stroke="#657E60" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M22 96 Q4 76 28 60 Q40 78 22 96 Z" fill="#8FA88B" fill-opacity="0.7" />
+      <path d="M50 66 Q30 44 56 30 Q68 50 50 66 Z" fill="#A6BDA1" fill-opacity="0.72" />
+      <path d="M36 82 Q60 92 70 68 Q48 64 36 82 Z" fill="#7E9879" fill-opacity="0.65" />
+      <path d="M74 42 Q94 52 104 28 Q84 24 74 42 Z" fill="#9BB397" fill-opacity="0.65" />
+    </svg>
+
+    <span class="intro-badge">Baby Shower · 2027</span>
+    <h1 class="intro-title">¡Alguien muy especial viene en camino!</h1>
+    <p class="intro-subtitle" id="intro-subtitle">Con mucho amor preparamos esta sorpresa para ti</p>
+
+    <button class="egg-button" id="open-egg-btn" type="button" aria-label="Abrir invitación de Samuel">
+      <span class="egg-glow" aria-hidden="true"></span>
+      <svg class="intro-egg-svg" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="introEggGrad" cx="36%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="60%" stop-color="#F6F1E9" />
+            <stop offset="100%" stop-color="#DFD5C7" />
+          </radialGradient>
+          <radialGradient id="introDinoGrad" cx="40%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#E4F1F8" />
+            <stop offset="62%" stop-color="#B9D3E4" />
+            <stop offset="100%" stop-color="#7E9BB1" />
+          </radialGradient>
+        </defs>
+
+        <!-- Sombra del huevito -->
+        <ellipse cx="110" cy="230" rx="58" ry="11" fill="#9E8676" fill-opacity="0.2" />
+
+        <!-- Interior trasero del cascarón -->
+        <ellipse cx="110" cy="154" rx="58" ry="17" fill="#D5CBBF" />
+
+        <!-- Dino azul bebé saliendo COMPLETAMENTE del cascarón -->
+        <g class="intro-egg-dino">
+          <g class="intro-dino-cheer">
+            <!-- Bracitos levantados saludando feliz -->
+            <path d="M74 148 Q50 132 45 104 Q57 101 66 122 Q74 134 80 142 Z"
+                  fill="url(#vB4CFE0)" stroke="#6E879A" stroke-width="2" stroke-linejoin="round" /><path fill="url(#scales)" d="M74 148 Q50 132 45 104 Q57 101 66 122 Q74 134 80 142 Z"
+                  />
+            <path d="M146 148 Q170 132 175 104 Q163 101 154 122 Q146 134 140 142 Z"
+                  fill="url(#vB4CFE0)" stroke="#6E879A" stroke-width="2" stroke-linejoin="round" /><path fill="url(#scales)" d="M146 148 Q170 132 175 104 Q163 101 154 122 Q146 134 140 142 Z"
+                  />
+
+            <!-- Torso gordito que baja hacia el interior del cascarón -->
+            <ellipse cx="110" cy="176" rx="34" ry="34" fill="url(#introDinoGrad)" stroke="#6E879A" stroke-width="2" /><ellipse fill="url(#scales)" cx="110" cy="176" rx="34" ry="34" />
+            <ellipse cx="110" cy="178" rx="19" ry="22" fill="#F2F7FA" />
+
+            <!-- Cabeza tierna completamente arriba del borde del huevo -->
+            <ellipse cx="110" cy="118" rx="42" ry="37" fill="url(#introDinoGrad)" stroke="#6E879A" stroke-width="2.2" /><ellipse fill="url(#scales)" cx="110" cy="118" rx="42" ry="37" />
+
+            <!-- Manchitas en la frente -->
+            <ellipse cx="97" cy="96" rx="4.5" ry="2.6" fill="#70889B" fill-opacity="0.34" />
+            <ellipse cx="110" cy="92" rx="5.2" ry="2.8" fill="#70889B" fill-opacity="0.38" />
+            <ellipse cx="123" cy="97" rx="4.2" ry="2.5" fill="#70889B" fill-opacity="0.32" />
+
+            <!-- Ojitos cerrados sonriendo muy felices -->
+            <path d="M84 118 Q92 106 100 118" stroke="#465E70" stroke-width="3.4" stroke-linecap="round" fill="none" />
+            <path d="M120 118 Q128 106 136 118" stroke="#465E70" stroke-width="3.4" stroke-linecap="round" fill="none" />
+
+            <!-- Mejillas sonrojadas -->
+            <ellipse cx="78" cy="128" rx="6.8" ry="3.8" fill="#E8B6B0" fill-opacity="0.58" />
+            <ellipse cx="142" cy="128" rx="6.8" ry="3.8" fill="#E8B6B0" fill-opacity="0.58" />
+
+            <!-- Naricita y gran sonrisa -->
+            <ellipse cx="106" cy="124" rx="1.6" ry="2.1" fill="#5C7689" />
+            <ellipse cx="114" cy="124" rx="1.6" ry="2.1" fill="#5C7689" />
+            <path d="M97 134 Q110 144 123 134" stroke="#4D6475" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+
+        <!-- Corazoncito tierno flotando al salir -->
+        <g class="intro-heart">
+          <path d="M110 50 s-10-6.2-12.5-11.8c-1.7-4.2 1.2-8.4 5.5-8.4 2.7 0 5 1.5 7 3.7 2-2.2 4.3-3.7 7-3.7 4.3 0 7.2 4.2 5.5 8.4-2.5 5.6-12.5 11.8-12.5 11.8z"
+                fill="#BDD5E5" stroke="#70889B" stroke-width="1.3" />
+        </g>
+
+        <!-- Parte inferior del huevito (cubre solo la parte baja del cuerpecito) -->
+        <path d="M47 154 L66 165 L83 150 L100 165 L117 149 L134 164 L152 151 L165 164 L173 153 C178 198 154 229 110 229 C66 229 42 198 47 154 Z"
+              fill="url(#introEggGrad)" stroke="#C6B7A7" stroke-width="2.3" stroke-linejoin="round" />
+
+        <!-- Manchitas acuarela en la base del cascarón -->
+        <circle cx="72" cy="191" r="7" fill="#C9BEB1" fill-opacity="0.52" />
+        <circle cx="144" cy="200" r="8.2" fill="#B9CEB5" fill-opacity="0.58" />
+        <circle cx="126" cy="180" r="4.6" fill="#BDD5E5" fill-opacity="0.65" />
+        <circle cx="92" cy="208" r="4" fill="#C9BEB1" fill-opacity="0.5" />
+
+        <!-- Parte superior del huevito (se abre y vuela hacia arriba al tocar) -->
+        <g class="intro-egg-top">
+          <path d="M47 154 C47 92 73 50 110 50 C147 50 173 92 173 153 L165 164 L152 151 L134 164 L117 149 L100 165 L83 150 L66 165 Z"
+                fill="url(#introEggGrad)" stroke="#C6B7A7" stroke-width="2.3" stroke-linejoin="round" />
+          <circle cx="88" cy="88" r="9" fill="#BDD5E5" fill-opacity="0.52" />
+          <circle cx="136" cy="106" r="7.5" fill="#C9BEB1" fill-opacity="0.48" />
+          <circle cx="74" cy="124" r="5" fill="#B9CEB5" fill-opacity="0.52" />
+          <circle cx="116" cy="74" r="4.4" fill="#C9BEB1" fill-opacity="0.42" />
+          <!-- Pequeño moñito azul empolvado -->
+          <path d="M103 51 Q91 38 84 46 Q91 53 103 51 Z" fill="#70889B" />
+          <path d="M117 51 Q129 38 136 46 Q129 53 117 51 Z" fill="#70889B" />
+          <circle cx="110" cy="51" r="4.8" fill="#5D7588" />
+        </g>
+      </svg>
+    </button>
+
+    <button class="intro-cta" id="open-cta-btn" type="button">
+      Abrir invitación
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============================================
+       TARJETA DE INVITACIÓN PRINCIPAL
+       ============================================ -->
+  <div class="invite-shell" id="invite-shell">
+    <!-- Difuminados tipo acuarela -->
+    <div class="watercolor-blob blob-1" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-2" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-3" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-4" aria-hidden="true"></div>
+
+    <!-- Puntitos suaves flotando -->
+    <div class="floating-dots" aria-hidden="true">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <main>
+      <!-- HERO: ARCO, GLOBOS, VERSÍCULO, NOMBRE (LETRAS ANIMADAS) Y DINOS 1 Y 2 -->
+      <header class="hero">
+        <!-- Globos esquina izquierda -->
+        <svg class="balloons-left" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="bSage1" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#C8DAC4" />
+              <stop offset="65%" stop-color="#8FA88B" />
+              <stop offset="100%" stop-color="#6F8A6B" />
+            </radialGradient>
+            <radialGradient id="bDusty1" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#A5BDCB" />
+              <stop offset="62%" stop-color="#70889B" />
+              <stop offset="100%" stop-color="#566D80" />
+            </radialGradient>
+            <radialGradient id="bBeige1" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#F7F0E7" />
+              <stop offset="68%" stop-color="#D8C8B7" />
+              <stop offset="100%" stop-color="#B9A593" />
+            </radialGradient>
+          </defs>
+          <path d="M22 108 Q55 128 84 148" stroke="#657E60" stroke-width="2" stroke-linecap="round" />
+          <path d="M38 118 Q36 101 50 100 Q51 114 38 118 Z" fill="#8FA88B" fill-opacity="0.8" />
+          <path d="M55 129 Q54 112 69 113 Q68 126 55 129 Z" fill="#9BB397" fill-opacity="0.8" />
+          <path d="M46 123 Q30 130 28 143 Q43 139 46 123 Z" fill="#7C9678" fill-opacity="0.78" />
+          <circle cx="48" cy="48" r="32" fill="url(#bDusty1)" />
+          <circle cx="88" cy="54" r="22" fill="url(#bBeige1)" />
+          <circle cx="34" cy="88" r="24" fill="url(#bSage1)" />
+          <circle cx="66" cy="86" r="15" fill="url(#bDusty1)" fill-opacity="0.92" />
+          <circle cx="76" cy="108" r="11" fill="url(#bBeige1)" />
+          <circle cx="24" cy="66" r="10" fill="#D4E5F0" fill-opacity="0.9" />
+          <ellipse cx="38" cy="36" rx="8" ry="4.5" transform="rotate(-25 38 36)" fill="#FFFFFF" fill-opacity="0.32" />
+          <ellipse cx="26" cy="79" rx="6" ry="3.2" transform="rotate(-25 26 79)" fill="#FFFFFF" fill-opacity="0.3" />
+          <ellipse cx="81" cy="46" rx="5.5" ry="3" transform="rotate(-22 81 46)" fill="#FFFFFF" fill-opacity="0.35" />
+        </svg>
+
+        <!-- Globos esquina derecha -->
+        <svg class="balloons-right" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="bTaupe2" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#D4C1B2" />
+              <stop offset="66%" stop-color="#A68F7F" />
+              <stop offset="100%" stop-color="#877060" />
+            </radialGradient>
+            <radialGradient id="bBaby2" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#EDF5FA" />
+              <stop offset="64%" stop-color="#BDD5E5" />
+              <stop offset="100%" stop-color="#96B5CA" />
+            </radialGradient>
+            <radialGradient id="bSage2" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#C8DAC4" />
+              <stop offset="66%" stop-color="#8FA88B" />
+              <stop offset="100%" stop-color="#6F8A6B" />
+            </radialGradient>
+            <radialGradient id="bDusty2" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#A5BDCB" />
+              <stop offset="62%" stop-color="#70889B" />
+              <stop offset="100%" stop-color="#566D80" />
+            </radialGradient>
+          </defs>
+          <path d="M118 110 Q85 130 56 148" stroke="#657E60" stroke-width="2" stroke-linecap="round" />
+          <path d="M100 120 Q103 103 88 102 Q88 116 100 120 Z" fill="#8FA88B" fill-opacity="0.82" />
+          <path d="M84 130 Q84 114 70 115 Q72 128 84 130 Z" fill="#9BB397" fill-opacity="0.78" />
+          <circle cx="94" cy="48" r="30" fill="url(#bTaupe2)" />
+          <circle cx="52" cy="56" r="22" fill="url(#bBaby2)" />
+          <circle cx="106" cy="86" r="25" fill="url(#bSage2)" />
+          <circle cx="72" cy="84" r="14" fill="url(#bDusty2)" />
+          <circle cx="62" cy="108" r="10.5" fill="url(#bBaby2)" />
+          <circle cx="116" cy="64" r="9.5" fill="#EFE6DA" />
+          <ellipse cx="83" cy="37" rx="7.5" ry="4" transform="rotate(-24 83 37)" fill="#FFFFFF" fill-opacity="0.3" />
+          <ellipse cx="44" cy="48" rx="5.5" ry="3" transform="rotate(-20 44 48)" fill="#FFFFFF" fill-opacity="0.4" />
+          <ellipse cx="97" cy="76" rx="6" ry="3.2" transform="rotate(-22 97 76)" fill="#FFFFFF" fill-opacity="0.28" />
+        </svg>
+
+        <div class="hero-arch">
+          <!-- Versículo con palabras que se van acomodando -->
+          <div class="verse">
+            <span class="verse-ref settle-track hero-anim">1 Samuel 1:27</span>
+            <p class="verse-quote settle-words hero-words">
+              <span class="wd" style="--wd-delay:0.08s;--wr:-3deg">“Por</span>
+              <span class="wd" style="--wd-delay:0.14s;--wr:2deg">este</span>
+              <span class="wd" style="--wd-delay:0.20s;--wr:-2deg">niño</span>
+              <span class="wd" style="--wd-delay:0.26s;--wr:3deg">oraba</span>
+              <span class="wd" style="--wd-delay:0.32s;--wr:-1deg">y</span>
+              <span class="wd" style="--wd-delay:0.37s;--wr:2deg">el</span>
+              <span class="wd" style="--wd-delay:0.43s;--wr:-2deg">Señor</span>
+              <span class="wd" style="--wd-delay:0.49s;--wr:2deg">me</span>
+              <span class="wd" style="--wd-delay:0.55s;--wr:-3deg">concedió</span>
+              <span class="wd" style="--wd-delay:0.61s;--wr:2deg">lo</span>
+              <span class="wd" style="--wd-delay:0.66s;--wr:-1deg">que</span>
+              <span class="wd" style="--wd-delay:0.72s;--wr:2deg">pedí”</span>
+            </p>
+          </div>
+
+          <!-- Listón con el nombre Samuel (letra por letra acomodándose) -->
+          <div class="banner-wrap">
+            <svg class="banner-ribbon-svg" viewBox="0 0 360 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F6EFE5" />
+                  <stop offset="50%" stop-color="#EFE6D9" />
+                  <stop offset="100%" stop-color="#E4D7C5" />
+                </linearGradient>
+              </defs>
+              <path d="M54 34 L10 42 L26 68 L12 94 L62 84 Z" fill="#DACBB9" stroke="#C6B49F" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M306 34 L350 42 L334 68 L348 94 L298 84 Z" fill="#DACBB9" stroke="#C6B49F" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M54 80 L62 92 L78 82 Z" fill="#BFA995" />
+              <path d="M306 80 L298 92 L282 82 Z" fill="#BFA995" />
+              <path d="M46 22 Q180 -2 314 22 L314 86 Q180 62 46 86 Z" fill="url(#ribbonGrad)" stroke="#CBBAA7" stroke-width="1.5" stroke-linejoin="round" />
+              <circle cx="84" cy="36" r="2.2" fill="#FFFFFF" fill-opacity="0.7" />
+              <circle cx="274" cy="34" r="2" fill="#FFFFFF" fill-opacity="0.7" />
+              <circle cx="68" cy="54" r="1.6" fill="#C9B7A7" fill-opacity="0.55" />
+              <circle cx="294" cy="58" r="1.8" fill="#C9B7A7" fill-opacity="0.55" />
+            </svg>
+            <h1 class="baby-name settle-letters" aria-label="Samuel">
+              <span class="ch" style="--dx:-16px;--dy:-24px;--rot:-14deg;--delay:0.28s">S</span><span class="ch" style="--dx:-6px;--dy:20px;--rot:9deg;--delay:0.38s">a</span><span class="ch" style="--dx:0px;--dy:-26px;--rot:-6deg;--delay:0.48s">m</span><span class="ch" style="--dx:8px;--dy:22px;--rot:11deg;--delay:0.58s">u</span><span class="ch" style="--dx:16px;--dy:-20px;--rot:-10deg;--delay:0.68s">e</span><span class="ch" style="--dx:-16px;--dy:-24px;--rot:-14deg;--delay:0.28s">l</span>
+            </h1>
+          </div>
+
+          <p class="event-script settle-words hero-words">
+            <span class="wd" style="--wd-delay:0.62s;--wr:-4deg">Mi</span>
+            <span class="wd" style="--wd-delay:0.74s;--wr:3deg">baby</span>
+            <span class="wd" style="--wd-delay:0.86s;--wr:-2deg">shower</span>
+          </p>
+
+          <!-- Pareja de dinosaurios bebé #1 y #2 -->
+          <div class="dino-duo">
+            <svg class="mini-heart" viewBox="0 0 24 24" fill="#BDD5E5" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.6-9.2-8.7C1.6 8.8 3.6 5.5 7 5.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.4 0 5.4 3.3 4.2 6.3-1.7 4.1-9.2 8.7-9.2 8.7z" stroke="#70889B" stroke-width="1" />
+            </svg>
+
+            <!-- DINO #1: Verde salvia dentro del huevito -->
+            <svg class="dino-card-svg dino-green" viewBox="0 0 180 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé verde salvia saliendo de un huevito">
+              <defs>
+                <radialGradient id="gHeadGrad" cx="38%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#CBE0C2" />
+                  <stop offset="65%" stop-color="#98B58E" />
+                  <stop offset="100%" stop-color="#76936D" />
+                </radialGradient>
+                <radialGradient id="gShellGrad" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="60%" stop-color="#F5EFE6" />
+                  <stop offset="100%" stop-color="#DFD4C4" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="90" cy="199" rx="46" ry="8" fill="#9E8676" fill-opacity="0.16" /><path d="M31 134 L36 112 L48 123 L61 108 L76 121 L92 106 L108 121 L123 108 L136 122 L147 113 L150 134 Z" fill="#D8CDBD" stroke="#C6B7A7" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M120 144 Q152 135 156 96 Q146 116 123 122 Z" fill="url(#v89A67F)" stroke="#6B8562" stroke-width="1.8" stroke-linejoin="round" /><path fill="url(#scales)" d="M120 144 Q152 135 156 96 Q146 116 123 122 Z" />
+              <ellipse cx="89" cy="134" rx="34" ry="30" fill="url(#v8EA985)" stroke="#6B8562" stroke-width="1.6" /><ellipse fill="url(#scales)" cx="89" cy="134" rx="34" ry="30" />
+              <ellipse cx="86" cy="82" rx="40" ry="37" fill="url(#gHeadGrad)" stroke="#6B8562" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="86" cy="82" rx="40" ry="37" />
+              <ellipse cx="86" cy="95" rx="31" ry="18" fill="#B6CEAC" fill-opacity="0.72" />
+              <ellipse cx="77" cy="54" rx="4.2" ry="2.8" fill="#6F8C66" fill-opacity="0.5" />
+              <ellipse cx="88" cy="50" rx="5" ry="3" fill="#6F8C66" fill-opacity="0.55" />
+              <ellipse cx="98" cy="55" rx="3.8" ry="2.5" fill="#6F8C66" fill-opacity="0.48" />
+              <ellipse cx="83" cy="61" rx="3.2" ry="2.1" fill="#6F8C66" fill-opacity="0.4" />
+              <ellipse cx="94" cy="63" rx="3" ry="2" fill="#6F8C66" fill-opacity="0.4" />
+              <circle cx="65.0" cy="80.0" r="5.2" fill="#33231C"/><circle cx="63.4" cy="78.2" r="1.9" fill="#FFF"/><circle cx="66.9" cy="81.9" r="0.9" fill="#FFF"/>
+              
+              <circle cx="107.0" cy="80.0" r="5.2" fill="#33231C"/><circle cx="105.4" cy="78.2" r="1.9" fill="#FFF"/><circle cx="108.9" cy="81.9" r="0.9" fill="#FFF"/>
+              
+              <ellipse cx="58" cy="92" rx="6.2" ry="3.4" fill="#E6B6AE" fill-opacity="0.48" />
+              <ellipse cx="114" cy="92" rx="6.2" ry="3.4" fill="#E6B6AE" fill-opacity="0.48" />
+              <ellipse cx="82" cy="88" rx="1.4" ry="1.9" fill="#5D7755" />
+              <ellipse cx="90" cy="88" rx="1.4" ry="1.9" fill="#5D7755" />
+              <path d="M74 98 Q86 107 98 98" stroke="#5A7452" stroke-width="2.1" stroke-linecap="round" fill="none" />
+              
+              <path d="M31 131 L48 142 L61 129 L78 140 L94 128 L110 140 L126 129 L141 141 L150 130 C156 177 130 200 90 200 C50 200 24 177 31 131 Z"
+                    fill="url(#gShellGrad)" stroke="#C6B7A7" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="119" cy="176" r="5" fill="#C9BEB1" fill-opacity="0.52" />
+              <circle cx="109" cy="186" r="3.2" fill="#C9BEB1" fill-opacity="0.46" />
+              <circle cx="129" cy="183" r="2.8" fill="#C9BEB1" fill-opacity="0.45" />
+              <circle cx="52" cy="168" r="3.5" fill="#C9BEB1" fill-opacity="0.42" />
+              <g transform="translate(0 6)">
+                <ellipse cx="64" cy="131" rx="14.5" ry="11.5" fill="url(#v9BB892)" stroke="#6B8562" stroke-width="1.7" /><ellipse fill="url(#scales)" cx="64" cy="131" rx="14.5" ry="11.5" />
+                <path d="M58 134 Q59 138 60 140 M64 134 Q64 138 64 141 M70 134 Q69 138 68 140" stroke="#6B8562" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+              <g transform="translate(0 6)">
+                <ellipse cx="112" cy="131" rx="14.5" ry="11.5" fill="url(#v9BB892)" stroke="#6B8562" stroke-width="1.7" /><ellipse fill="url(#scales)" cx="112" cy="131" rx="14.5" ry="11.5" />
+                <path d="M106 134 Q107 138 108 140 M112 134 Q112 138 112 141 M118 134 Q117 138 116 140" stroke="#6B8562" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <!-- DINO #2: Azul pastel sonriente con cascarón en la cabeza -->
+            <svg class="dino-card-svg dino-blue" viewBox="0 0 180 218" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé azul sonriente con cascarón de huevito en la cabeza">
+              <defs>
+                <radialGradient id="bBodyGrad" cx="40%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#E4F1F8" />
+                  <stop offset="60%" stop-color="#BDD5E5" />
+                  <stop offset="100%" stop-color="#8FAAC0" />
+                </radialGradient>
+                <radialGradient id="bHeadGrad" cx="38%" cy="34%" r="72%">
+                  <stop offset="0%" stop-color="#EAF4FA" />
+                  <stop offset="64%" stop-color="#C2D9E8" />
+                  <stop offset="100%" stop-color="#92ADC2" />
+                </radialGradient>
+                <radialGradient id="bShellHatGrad" cx="36%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="60%" stop-color="#F1EFEA" />
+                  <stop offset="100%" stop-color="#D4CEC6" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="90" cy="205" rx="46" ry="8" fill="#70889B" fill-opacity="0.16" />
+              <path d="M58 175 Q33 172 30 148 Q42 158 63 160 Z" fill="url(#vA6C4D8)" stroke="#6E889C" stroke-width="1.8" stroke-linejoin="round" /><path fill="url(#scales)" d="M58 175 Q33 172 30 148 Q42 158 63 160 Z" />
+              <path d="M35 154 L31 146 L41 151 Z" fill="#70889B" />
+              <path d="M40 163 L34 159 L45 159 Z" fill="#70889B" />
+              <path d="M62 140 Q49 152 54 166 Q62 167 68 152 Z" fill="url(#vB2CEDF)" stroke="#6E889C" stroke-width="1.7" stroke-linejoin="round" /><path fill="url(#scales)" d="M62 140 Q49 152 54 166 Q62 167 68 152 Z" />
+              <path d="M114 140 Q135 129 140 99 Q129 97 121 116 Q113 128 109 135 Z" fill="url(#vB2CEDF)" stroke="#6E889C" stroke-width="1.7" stroke-linejoin="round" /><path fill="url(#scales)" d="M114 140 Q135 129 140 99 Q129 97 121 116 Q113 128 109 135 Z" />
+              <ellipse cx="90" cy="160" rx="34" ry="36" fill="url(#bBodyGrad)" stroke="#6E889C" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="90" cy="160" rx="34" ry="36" />
+              <ellipse cx="90" cy="168" rx="21" ry="25" fill="#F4F8FB" />
+              <path d="M77 160 Q90 156 103 160 M75 170 Q90 166 105 170 M78 180 Q90 176 102 180" stroke="#D5E3EE" stroke-width="1.5" stroke-linecap="round" fill="none" />
+              <g>
+                <ellipse cx="64" cy="191" rx="16.5" ry="13.5" fill="url(#vB4CFE0)" stroke="#6E889C" stroke-width="1.8" /><ellipse fill="url(#scales)" cx="64" cy="191" rx="16.5" ry="13.5" />
+                <ellipse cx="64" cy="194" rx="10" ry="8" fill="#E9F2F8" />
+                <circle cx="54" cy="182" r="2.8" fill="#4D6475" />
+                <circle cx="62" cy="178" r="2.9" fill="#4D6475" />
+                <circle cx="71" cy="181" r="2.7" fill="#4D6475" />
+              </g>
+              <g>
+                <ellipse cx="116" cy="191" rx="16.5" ry="13.5" fill="url(#vB4CFE0)" stroke="#6E889C" stroke-width="1.8" /><ellipse fill="url(#scales)" cx="116" cy="191" rx="16.5" ry="13.5" />
+                <ellipse cx="116" cy="194" rx="10" ry="8" fill="#E9F2F8" />
+                <circle cx="109" cy="181" r="2.7" fill="#4D6475" />
+                <circle cx="118" cy="178" r="2.9" fill="#4D6475" />
+                <circle cx="126" cy="182" r="2.8" fill="#4D6475" />
+              </g>
+              <ellipse cx="89" cy="103" rx="39" ry="35" fill="url(#bHeadGrad)" stroke="#6E889C" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="89" cy="103" rx="39" ry="35" />
+              <ellipse cx="78" cy="83" rx="3.8" ry="2.2" fill="#70889B" fill-opacity="0.3" />
+              <ellipse cx="90" cy="80" rx="4.2" ry="2.3" fill="#70889B" fill-opacity="0.34" />
+              <ellipse cx="101" cy="84" rx="3.6" ry="2.1" fill="#70889B" fill-opacity="0.28" />
+              <path d="M66 101 Q73 91 80 101" stroke="#465E70" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M98 101 Q105 91 112 101" stroke="#465E70" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <ellipse cx="61" cy="110" rx="6" ry="3.3" fill="#E7B7B2" fill-opacity="0.52" />
+              <ellipse cx="117" cy="110" rx="6" ry="3.3" fill="#E7B7B2" fill-opacity="0.52" />
+              <ellipse cx="85" cy="107" rx="1.4" ry="1.9" fill="#5D778B" />
+              <ellipse cx="93" cy="107" rx="1.4" ry="1.9" fill="#5D778B" />
+              <path d="M77 116 Q89 125 101 116" stroke="#536C80" stroke-width="2.1" stroke-linecap="round" fill="none" />
+              <g transform="translate(90 80) rotate(7) scale(.76) translate(-92 -74)">
+                
+                <path d="M42 74 C40 24 68 10 95 10 C125 10 150 32 146 77 L134 68 L120 79 L104 66 L89 78 L72 65 L56 78 Z"
+                      fill="url(#bShellHatGrad)" stroke="#BBB2A6" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="70" cy="40" r="8.5" fill="#C9C4BC" fill-opacity="0.4" />
+                <circle cx="112" cy="48" r="10" fill="#C9C4BC" fill-opacity="0.34" />
+                <circle cx="91" cy="28" r="5" fill="#C9C4BC" fill-opacity="0.42" />
+                <circle cx="128" cy="34" r="4" fill="#C9C4BC" fill-opacity="0.32" />
+                <circle cx="58" cy="60" r="4.5" fill="#C9C4BC" fill-opacity="0.35" />
+              </g>
+            </svg>
+
+            <svg class="leaf-accent-left" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M8 54 Q26 30 48 10" stroke="#657E60" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M22 39 Q12 28 24 22 Q29 31 22 39 Z" fill="#8FA88B" fill-opacity="0.72" />
+              <path d="M33 27 Q43 22 45 34 Q35 36 33 27 Z" fill="#A6BDA1" fill-opacity="0.72" />
+              <path d="M16 47 Q28 45 28 54 Q18 54 16 47 Z" fill="#7D9878" fill-opacity="0.65" />
+            </svg>
+            <svg class="leaf-accent-right" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M8 54 Q26 30 48 10" stroke="#657E60" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M22 39 Q12 28 24 22 Q29 31 22 39 Z" fill="#8FA88B" fill-opacity="0.72" />
+              <path d="M33 27 Q43 22 45 34 Q35 36 33 27 Z" fill="#A6BDA1" fill-opacity="0.72" />
+              <path d="M16 47 Q28 45 28 54 Q18 54 16 47 Z" fill="#7D9878" fill-opacity="0.65" />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- MENSAJE DE BIENVENIDA + NUEVO DINO #3 (TRICERATOPS EN HUEVITO CAFÉ) -->
+      <section class="message-section reveal" style="margin-top: 34px;">
+        <div class="message-card">
+          <!-- DINO #3 (NUEVO): Bebé Triceratops verde salvia en cascarón café/arena -->
+          <svg class="triceratops-svg" viewBox="0 0 180 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé triceratops verde salvia saliendo de un huevito café">
+            <defs>
+              <radialGradient id="triHeadGrad" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#D2E2CE" />
+                <stop offset="65%" stop-color="#9EB799" />
+                <stop offset="100%" stop-color="#7B9576" />
+              </radialGradient>
+              <radialGradient id="triShellGrad" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#CBB6A5" />
+                <stop offset="65%" stop-color="#A68E7C" />
+                <stop offset="100%" stop-color="#876F5E" />
+              </radialGradient>
+              <radialGradient id="triCapGrad" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#C9B3A2" />
+                <stop offset="68%" stop-color="#9E8676" />
+                <stop offset="100%" stop-color="#7C6455" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="90" cy="186" rx="44" ry="7" fill="#7D6456" fill-opacity="0.18" /><path d="M36 128 L42 108 L55 118 L68 105 L90 118 L112 105 L125 118 L138 108 L144 128 Z" fill="#816A5A" stroke="#755E4E" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Volante / cresta festoneada del triceratops -->
+            <path d="M40 94 C34 72 48 56 62 56 C66 40 82 34 90 42 C98 34 114 40 118 56 C132 56 146 72 140 94 C132 108 118 114 90 114 C62 114 48 108 40 94 Z"
+                  fill="url(#v90AA8B)" stroke="#688263" stroke-width="2" stroke-linejoin="round" /><path fill="url(#scales)" d="M40 94 C34 72 48 56 62 56 C66 40 82 34 90 42 C98 34 114 40 118 56 C132 56 146 72 140 94 C132 108 118 114 90 114 C62 114 48 108 40 94 Z"
+                  />
+            <!-- Cuernitos suaves crema -->
+            <path d="M62 66 Q56 44 68 48 Q72 56 70 66 Z" fill="#F6EFE5" stroke="#B6A391" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M118 66 Q124 44 112 48 Q108 56 110 66 Z" fill="#F6EFE5" stroke="#B6A391" stroke-width="1.5" stroke-linejoin="round" />
+            <!-- Cabecita redonda -->
+            <ellipse cx="90" cy="92" rx="35" ry="30" fill="url(#triHeadGrad)" stroke="#688263" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="90" cy="92" rx="35" ry="30" />
+            <!-- Manchitas tiernas -->
+            <circle cx="72" cy="74" r="3" fill="#6F8A6A" fill-opacity="0.45" />
+            <circle cx="108" cy="76" r="2.8" fill="#6F8A6A" fill-opacity="0.42" />
+            <!-- Ojitos brillantes -->
+            <circle cx="74.0" cy="90.0" r="5.7" fill="#33231C"/><circle cx="72.3" cy="88.1" r="2.1" fill="#FFF"/><circle cx="76.1" cy="92.1" r="1.0" fill="#FFF"/>
+            
+            <circle cx="106.0" cy="90.0" r="5.7" fill="#33231C"/><circle cx="104.3" cy="88.1" r="2.1" fill="#FFF"/><circle cx="108.1" cy="92.1" r="1.0" fill="#FFF"/>
+            
+            <!-- Mejillas -->
+            <ellipse cx="66" cy="100" rx="5.5" ry="3" fill="#E8B7B0" fill-opacity="0.52" />
+            <ellipse cx="114" cy="100" rx="5.5" ry="3" fill="#E8B7B0" fill-opacity="0.52" />
+            <!-- Pequeño cuernito en la nariz -->
+            <path d="M84 94 Q90 80 96 94 Z" fill="#F6EFE5" stroke="#B6A391" stroke-width="1.4" stroke-linejoin="round" />
+            <!-- Sonrisita -->
+            <path d="M80 106 Q90 113 100 106" stroke="#536B4F" stroke-width="2" stroke-linecap="round" fill="none" />
+            <!-- Pedacito de cascarón café inclinado en la cresta -->
+            <g transform="translate(-36 -8) rotate(6 126 52)">
+              <path d="M98 62 C98 34 114 26 128 28 C144 30 154 44 150 64 L139 58 L128 65 L117 57 L107 65 Z"
+                    fill="url(#triCapGrad)" stroke="#6F594C" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="118" cy="42" r="4" fill="#E8DACD" fill-opacity="0.4" />
+              <circle cx="136" cy="46" r="5" fill="#7D6455" fill-opacity="0.38" />
+            </g>
+            <!-- Interior del huevito -->
+            
+            <!-- Base del cascarón café moteado -->
+            <path d="M36 124 L53 135 L68 122 L83 134 L98 121 L113 134 L128 122 L144 134 C148 168 128 187 90 187 C52 187 32 168 36 124 Z"
+                  fill="url(#triShellGrad)" stroke="#755E4E" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="62" cy="158" r="6" fill="#E3D4C6" fill-opacity="0.42" />
+            <circle cx="118" cy="166" r="7" fill="#E3D4C6" fill-opacity="0.38" />
+            <circle cx="96" cy="152" r="4" fill="#755E4E" fill-opacity="0.32" />
+            <!-- Patitas apoyadas sobre el borde -->
+            <ellipse cx="68" cy="124" rx="12" ry="9" fill="url(#v9EB799)" stroke="#688263" stroke-width="1.6" /><ellipse fill="url(#scales)" cx="68" cy="124" rx="12" ry="9" />
+            <ellipse cx="112" cy="124" rx="12" ry="9" fill="url(#v9EB799)" stroke="#688263" stroke-width="1.6" /><ellipse fill="url(#scales)" cx="112" cy="124" rx="12" ry="9" />
+          </svg>
+
+          <p class="message-text settle-words">
+            <span class="wd" style="--wd-delay:0.06s">Te</span>
+            <span class="wd" style="--wd-delay:0.12s">invitamos</span>
+            <span class="wd" style="--wd-delay:0.18s">a</span>
+            <span class="wd" style="--wd-delay:0.22s">celebrar</span>
+            <span class="wd" style="--wd-delay:0.28s">con</span>
+            <span class="wd" style="--wd-delay:0.34s">nosotros</span><br />
+            <span class="wd" style="--wd-delay:0.4s">la</span>
+            <span class="wd" style="--wd-delay:0.46s">llegada</span>
+            <span class="wd" style="--wd-delay:0.52s">de</span>
+            <span class="wd" style="--wd-delay:0.58s">nuestro</span>
+            <span class="wd" style="--wd-delay:0.64s">príncipe</span>
+          </p>
+        </div>
+
+        <!-- Separador de huellitas de dino -->
+        <div class="footprints-divider" aria-hidden="true">
+          <svg width="160" height="28" viewBox="0 0 160 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#9E8676" fill-opacity="0.55">
+              <circle cx="14" cy="18" r="4.2" /><circle cx="9" cy="11" r="1.8" /><circle cx="14" cy="9" r="2" /><circle cx="19" cy="11" r="1.8" />
+              <circle cx="52" cy="13" r="4.2" /><circle cx="47" cy="6" r="1.8" /><circle cx="52" cy="4" r="2" /><circle cx="57" cy="6" r="1.8" />
+              <circle cx="92" cy="18" r="4.2" /><circle cx="87" cy="11" r="1.8" /><circle cx="92" cy="9" r="2" /><circle cx="97" cy="11" r="1.8" />
+              <circle cx="132" cy="13" r="4.2" /><circle cx="127" cy="6" r="1.8" /><circle cx="132" cy="4" r="2" /><circle cx="137" cy="6" r="1.8" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- FECHA, HORA Y CUENTA REGRESIVA (SÁBADO 16 DE ENERO 2027) -->
+      <section class="date-section reveal" aria-label="Fecha y hora del evento">
+        <p class="section-eyebrow settle-track">Acompáñanos el</p>
+
+        <div class="date-grid">
+          <div class="date-side">Sábado</div>
+          <div class="date-center">
+            <div class="date-day">16</div>
+            <div class="date-month-year">Enero 2027</div>
+          </div>
+          <div class="date-side">03:00 PM</div>
+        </div>
+
+        <div class="countdown-wrap" aria-live="polite">
+          <p class="countdown-label" id="countdown-label">Faltan muy pocos días</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="cd-box">
+              <span class="cd-num" id="cd-days">--</span>
+              <span class="cd-unit">Días</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-hours">--</span>
+              <span class="cd-unit">Horas</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-mins">--</span>
+              <span class="cd-unit">Min</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-secs">--</span>
+              <span class="cd-unit">Seg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           UBICACIÓN (PENDIENTE — EDITAR CUANDO SE CONFIRME)
+           + NUEVO DINO #4: Brontosaurio bebé café topo
+           ==================================================== -->
+      <section class="location-section reveal" aria-label="Ubicación del evento">
+        <div class="location-wrap">
+          <!-- DINO #4 (NUEVO): Brontosaurio bebé café topo con manchitas -->
+          <svg class="bronto-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé brontosaurio café topo">
+            <defs>
+              <radialGradient id="brontoGrad" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#CBB6A6" />
+                <stop offset="66%" stop-color="#9E8676" />
+                <stop offset="100%" stop-color="#7D6657" />
+              </radialGradient>
+            </defs>
+            <!-- Hojitas junto a sus patitas -->
+            <path d="M132 130 Q152 118 164 102" stroke="#657E60" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="152" cy="116" rx="8" ry="4.5" transform="rotate(-30 152 116)" fill="#8FA88B" fill-opacity="0.82" />
+            <ellipse cx="144" cy="126" rx="7" ry="4" transform="rotate(14 144 126)" fill="#A8BFA3" fill-opacity="0.8" />
+            <!-- Colita larga a la derecha -->
+            <path d="M116 112 Q146 108 158 84 Q142 122 108 128 Z" fill="url(#brontoGrad)" stroke="#6D574A" stroke-width="1.8" stroke-linejoin="round" /><path fill="url(#scales)" d="M116 112 Q146 108 158 84 Q142 122 108 128 Z" />
+            <!-- Cuerpecito redondeado -->
+            <ellipse cx="94" cy="108" rx="34" ry="26" fill="url(#brontoGrad)" stroke="#6D574A" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="94" cy="108" rx="34" ry="26" />
+            <!-- Manchitas en la espalda -->
+            <ellipse cx="102" cy="94" rx="5.2" ry="3.2" fill="#775F50" fill-opacity="0.45" />
+            <ellipse cx="114" cy="100" rx="4.2" ry="2.6" fill="#775F50" fill-opacity="0.42" />
+            <ellipse cx="92" cy="100" rx="3.4" ry="2.2" fill="#775F50" fill-opacity="0.38" />
+            <!-- Pancita crema -->
+            <path d="M68 106 Q72 132 100 132 L80 132 Q62 122 68 106 Z" fill="#F2E9DF" />
+            <!-- Cuello tierno y curvado -->
+            <path d="M64 114 C62 84 62 66 64 52 L88 54 C86 74 86 92 92 108 Z" fill="url(#brontoGrad)" stroke="#6D574A" stroke-width="1.9" /><path fill="url(#scales)" d="M64 114 C62 84 62 66 64 52 L88 54 C86 74 86 92 92 108 Z" />
+            <path d="M68 112 C67 90 67 74 69 60 L79 62 C77 80 78 96 80 112 Z" fill="#F2E9DF" fill-opacity="0.88" />
+            <!-- Cabecita ovalada -->
+            <ellipse cx="69" cy="40" rx="30" ry="25" transform="rotate(-10 69 40)" fill="url(#brontoGrad)" stroke="#6D574A" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="69" cy="40" rx="30" ry="25" transform="rotate(-10 69 40)" />
+            <ellipse cx="76" cy="24" rx="4.5" ry="2.6" fill="#745D4E" fill-opacity="0.45" />
+            <ellipse cx="86" cy="28" rx="3.6" ry="2.2" fill="#745D4E" fill-opacity="0.4" />
+            <!-- Ojitos -->
+            <circle cx="56.0" cy="39.0" r="5.0" fill="#33231C"/><circle cx="54.5" cy="37.3" r="1.8" fill="#FFF"/><circle cx="57.8" cy="40.8" r="0.9" fill="#FFF"/>
+            
+            <circle cx="80.0" cy="37.0" r="5.0" fill="#33231C"/><circle cx="78.5" cy="35.3" r="1.8" fill="#FFF"/><circle cx="81.8" cy="38.8" r="0.9" fill="#FFF"/>
+            
+            <!-- Mejillas y sonrisita -->
+            <ellipse cx="50" cy="47" rx="4.8" ry="2.8" fill="#E3B3AA" fill-opacity="0.48" />
+            <ellipse cx="88" cy="44" rx="4.8" ry="2.8" fill="#E3B3AA" fill-opacity="0.48" />
+            <path d="M61 50 Q70 57 79 49" stroke="#594236" stroke-width="2" stroke-linecap="round" fill="none" />
+            <!-- Patitas apoyadas sobre la tarjeta -->
+            <rect x="68" y="122" width="14" height="14" rx="6" fill="#9A8171" stroke="#6D574A" stroke-width="1.7" />
+            <rect x="98" y="122" width="14" height="14" rx="6" fill="#9A8171" stroke="#6D574A" stroke-width="1.7" />
+          </svg>
+
+          <div class="info-card">
+            <div class="icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h2 class="card-title">Lugar del evento</h2>
+            <div class="pending-pill">
+              <span>Dirección por confirmar</span>
+            </div>
+            <p class="card-note">
+              Muy pronto te compartiremos la ubicación exacta para celebrar juntos.
+            </p>
+            <span class="btn-outline-muted" aria-disabled="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+              </svg>
+              Mapa próximamente
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ITINERARIO + NUEVO DINO #5 (ESTEGOSAURIO AZUL EMPOLVADO) -->
+      <section class="itinerary-section reveal" aria-label="Itinerario">
+        <div class="itinerary-wrap">
+          <!-- DINO #5 (NUEVO): Bebé estegosaurio azul empolvado con placas verde salvia -->
+          <svg class="stego-svg" viewBox="0 0 190 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé estegosaurio azul empolvado">
+            <defs>
+              <radialGradient id="stegoGrad" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#A8C0D1" />
+                <stop offset="62%" stop-color="#70889B" />
+                <stop offset="100%" stop-color="#536A7D" />
+              </radialGradient>
+            </defs>
+            <!-- Plaquitas redondeadas verde salvia y crema en la espalda -->
+            <ellipse cx="64" cy="54" rx="10" ry="12" transform="rotate(-24 64 54)" fill="url(#v8FA88B)" stroke="#657E60" stroke-width="1.5" />
+            <ellipse cx="86" cy="46" rx="11" ry="13" transform="rotate(-6 86 46)" fill="#EFE6DC" stroke="#BFAEA0" stroke-width="1.5" />
+            <ellipse cx="109" cy="52" rx="10" ry="12" transform="rotate(18 109 52)" fill="url(#v8FA88B)" stroke="#657E60" stroke-width="1.5" />
+            <ellipse cx="44" cy="68" rx="8" ry="9" transform="rotate(-38 44 68)" fill="#EFE6DC" stroke="#BFAEA0" stroke-width="1.5" />
+            <!-- Colita -->
+            <path d="M46 92 Q24 90 16 74 Q26 106 58 108 Z" fill="url(#stegoGrad)" stroke="#4C6375" stroke-width="1.7" stroke-linejoin="round" /><path fill="url(#scales)" d="M46 92 Q24 90 16 74 Q26 106 58 108 Z" />
+            <!-- Cuerpecito redondeado -->
+            <ellipse cx="86" cy="88" rx="40" ry="26" fill="url(#stegoGrad)" stroke="#4C6375" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="86" cy="88" rx="40" ry="26" />
+            <!-- Cabecita tierna mirando a la derecha -->
+            <ellipse cx="136" cy="78" rx="28" ry="24" fill="url(#stegoGrad)" stroke="#4C6375" stroke-width="1.9" /><ellipse fill="url(#scales)" cx="136" cy="78" rx="28" ry="24" />
+            <!-- Manchitas claras -->
+            <circle cx="80" cy="78" r="3.5" fill="#BDD5E5" fill-opacity="0.45" />
+            <circle cx="98" cy="82" r="4" fill="#BDD5E5" fill-opacity="0.4" />
+            <!-- Ojito tierno brillante -->
+            <circle cx="144.0" cy="74.0" r="5.2" fill="#33231C"/><circle cx="142.4" cy="72.2" r="1.9" fill="#FFF"/><circle cx="145.9" cy="75.9" r="0.9" fill="#FFF"/>
+            
+            <!-- Mejilla y sonrisa dulce -->
+            <ellipse cx="135" cy="83" rx="5.2" ry="3" fill="#E8B8B2" fill-opacity="0.52" />
+            <path d="M142 88 Q151 92 158 85" stroke="#DDEAF2" stroke-width="2" stroke-linecap="round" fill="none" />
+            <!-- Patitas apoyadas sobre la tarjeta -->
+            <rect x="64" y="102" width="16" height="15" rx="7" fill="#8EA6B8" stroke="#4C6375" stroke-width="1.7" />
+            <rect x="98" y="102" width="16" height="15" rx="7" fill="#8EA6B8" stroke="#4C6375" stroke-width="1.7" />
+          </svg>
+
+          <div class="itinerary-card">
+            <p class="section-eyebrow settle-track" style="margin-bottom: 4px;">Programa del día</p>
+            <h2 class="card-title">Itinerario</h2>
+
+            <div class="timeline">
+              <!-- Comida / Taquiza -->
+              <div class="timeline-item">
+                <div class="timeline-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 24 C5 12 11 8 18 8 C25 8 31 12 31 24 Z" fill="#8FA88B" fill-opacity="0.7" />
+                    <circle cx="13" cy="16" r="2.2" fill="#E39D88" />
+                    <circle cx="21" cy="14" r="2" fill="#E39D88" />
+                    <path d="M4 25 C4 14.5 10.5 12 18 12 C25.5 12 32 14.5 32 25 C32 26.2 31 27 29.8 27 H6.2 C5 27 4 26.2 4 25 Z" fill="#E8CFA7" stroke="#A6825B" stroke-width="1.6" />
+                    <circle cx="12" cy="21" r="1.2" fill="#B58E63" />
+                    <circle cx="23" cy="20" r="1.3" fill="#B58E63" />
+                    <circle cx="18" cy="23.5" r="1.1" fill="#B58E63" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="tl-time">3:00 a 5:30 PM</div>
+                  <div class="tl-title">Comida / Taquiza</div>
+                  <div class="tl-desc">Para compartir y platicar a gusto</div>
+                </div>
+              </div>
+
+              <!-- Dinámicas -->
+              <div class="timeline-item">
+                <div class="timeline-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6 L21.4 13.2 L29.2 14.2 L23.5 19.6 L24.9 27.4 L18 23.6 L11.1 27.4 L12.5 19.6 L6.8 14.2 L14.6 13.2 Z"
+                          fill="#BDD5E5" stroke="#70889B" stroke-width="1.7" stroke-linejoin="round" />
+                    <circle cx="15" cy="17.5" r="1.2" fill="#4D6475" />
+                    <circle cx="21" cy="17.5" r="1.2" fill="#4D6475" />
+                    <path d="M15.8 20.4 Q18 22.3 20.2 20.4" stroke="#4D6475" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="tl-time">6:00 PM</div>
+                  <div class="tl-title">Dinámicas y juegos</div>
+                  <div class="tl-desc">Risas, sorpresas y muchos apapachos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CIERRE: DINO #6 CON PEDAZO DE CASCARÓN ARRIBA DE SU CABEZA
+           AGARRANDO EL CARTEL "TE ESPERAMOS" (SIN CONFIRMAR ASISTENCIA)
+           ============================================================ -->
+      <section class="closing-section reveal" aria-label="Mensaje final">
+        <div class="holder-scene">
+          <!-- Cabeza y sombrerito de cascarón del dino que sostiene el cartel -->
+          <div class="holder-dino-top">
+            <svg class="holder-dino-head-svg" viewBox="0 0 220 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinosaurio bebé con un pedazo de cascarón arriba de su cabeza sosteniendo el cartel">
+              <defs>
+                <radialGradient id="holdHeadGrad" cx="40%" cy="34%" r="72%">
+                  <stop offset="0%" stop-color="#D1E3CA" />
+                  <stop offset="62%" stop-color="#96B38C" />
+                  <stop offset="100%" stop-color="#708E67" />
+                </radialGradient>
+                <radialGradient id="holdShellGrad" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="62%" stop-color="#F5EFE6" />
+                  <stop offset="100%" stop-color="#DBD0C0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Hojitas botánicas laterales -->
+              <path d="M40 132 Q24 106 14 90" stroke="#657E60" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="22" cy="108" rx="9" ry="5" transform="rotate(-35 22 108)" fill="#8FA88B" fill-opacity="0.82" />
+              <ellipse cx="32" cy="94" rx="8" ry="4.5" transform="rotate(20 32 94)" fill="#A9BFA4" fill-opacity="0.82" />
+              <path d="M180 132 Q196 108 206 94" stroke="#657E60" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="198" cy="110" rx="9" ry="5" transform="rotate(35 198 110)" fill="#8FA88B" fill-opacity="0.82" />
+              <ellipse cx="188" cy="95" rx="8" ry="4.5" transform="rotate(-22 188 95)" fill="#A9BFA4" fill-opacity="0.82" />
+
+              <!-- Cuellito / hombros detrás del cartel -->
+              <path d="M72 144 C74 122 80 108 86 102 L134 102 C140 108 146 122 148 144 Z" fill="url(#holdHeadGrad)" stroke="#627E5A" stroke-width="2" /><path fill="url(#scales)" d="M72 144 C74 122 80 108 86 102 L134 102 C140 108 146 122 148 144 Z" />
+              <path d="M90 144 C92 128 96 116 110 116 C124 116 128 128 130 144 Z" fill="#E6EFE2" />
+
+              <!-- Cabecita tierna -->
+              <ellipse cx="110" cy="86" rx="46" ry="39" fill="url(#holdHeadGrad)" stroke="#627E5A" stroke-width="2.1" /><ellipse fill="url(#scales)" cx="110" cy="86" rx="46" ry="39" />
+              <ellipse cx="110" cy="100" rx="34" ry="20" fill="#B9D0B0" fill-opacity="0.7" />
+
+              <!-- Ojitos dulces y sonrientes -->
+              <circle cx="88.0" cy="84.0" r="6.2" fill="#33231C"/><circle cx="86.1" cy="81.9" r="2.2" fill="#FFF"/><circle cx="90.2" cy="86.2" r="1.0" fill="#FFF"/>
+              
+              <circle cx="132.0" cy="84.0" r="6.2" fill="#33231C"/><circle cx="130.1" cy="81.9" r="2.2" fill="#FFF"/><circle cx="134.2" cy="86.2" r="1.0" fill="#FFF"/>
+              
+
+              <!-- Mejillas sonrojadas -->
+              <ellipse cx="77" cy="96" rx="6.8" ry="3.8" fill="#E8B6AE" fill-opacity="0.54" />
+              <ellipse cx="143" cy="96" rx="6.8" ry="3.8" fill="#E8B6AE" fill-opacity="0.54" />
+
+              <!-- Naricita y sonrisa enorme -->
+              <ellipse cx="105" cy="92" rx="1.6" ry="2.1" fill="#536E4B" />
+              <ellipse cx="115" cy="92" rx="1.6" ry="2.1" fill="#536E4B" />
+              <path d="M94 103 Q110 114 126 103" stroke="#4D6646" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+              <!-- Pedazo de cascarón moteado arriba de su cabeza -->
+              <g transform="translate(110 66) rotate(-7) scale(.86) translate(-110 -58)">
+                
+                <path d="M62 60 C60 22 86 10 112 10 C138 10 162 28 158 62 L145 54 L132 63 L118 52 L103 63 L88 53 L75 63 Z"
+                      fill="url(#holdShellGrad)" stroke="#BDB09E" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="88" cy="36" r="7.5" fill="#C9BEB1" fill-opacity="0.45" />
+                <circle cx="128" cy="40" r="8.5" fill="#C9BEB1" fill-opacity="0.38" />
+                <circle cx="108" cy="24" r="4.8" fill="#BDD5E5" fill-opacity="0.45" />
+                <circle cx="142" cy="28" r="3.6" fill="#C9BEB1" fill-opacity="0.38" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Colita asomándose a un lado del cartel -->
+          <svg class="holder-tail-svg" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+            <path d="M2 38 Q34 36 56 10 Q48 48 6 52 Z" fill="url(#v8EA985)" stroke="#627E5A" stroke-width="1.9" stroke-linejoin="round" /><path fill="url(#scales)" d="M2 38 Q34 36 56 10 Q48 48 6 52 Z" />
+          </svg>
+
+          <!-- Cartel sostenido por el dino -->
+          <div class="closing-card">
+            <!-- Patitas agarrando el borde superior del cartel -->
+            <svg class="holder-paws-svg" viewBox="0 0 260 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="holdPawGrad" cx="40%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#CBE0C2" />
+                  <stop offset="68%" stop-color="#96B38C" />
+                  <stop offset="100%" stop-color="#708E67" />
+                </radialGradient>
+              </defs>
+              <!-- Sombras suaves de agarre sobre el cartel -->
+              <ellipse cx="66" cy="31" rx="22" ry="7" fill="#5E463A" fill-opacity="0.16" />
+              <ellipse cx="194" cy="31" rx="22" ry="7" fill="#5E463A" fill-opacity="0.16" />
+              <!-- Patita izquierda -->
+              <g>
+                <ellipse cx="66" cy="20" rx="22" ry="15" fill="url(#holdPawGrad)" stroke="#627E5A" stroke-width="2" /><ellipse fill="url(#scales)" cx="66" cy="20" rx="22" ry="15" />
+                <path d="M56 24 Q57 30 58 33 M66 25 Q66 31 66 34 M76 24 Q75 30 74 33" stroke="#536E4B" stroke-width="1.9" stroke-linecap="round" />
+              </g>
+              <!-- Patita derecha -->
+              <g>
+                <ellipse cx="194" cy="20" rx="22" ry="15" fill="url(#holdPawGrad)" stroke="#627E5A" stroke-width="2" /><ellipse fill="url(#scales)" cx="194" cy="20" rx="22" ry="15" />
+                <path d="M184 24 Q185 30 186 33 M194 25 Q194 31 194 34 M204 24 Q203 30 202 33" stroke="#536E4B" stroke-width="1.9" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <h2 class="closing-script settle-words">
+              <span class="wd" style="--wd-delay:0.08s;--wr:-3deg">Te</span>
+              <span class="wd" style="--wd-delay:0.2s;--wr:2deg">esperamos</span>
+            </h2>
+            <p class="closing-copy">
+              Tu presencia, tu cariño y tus buenos deseos son el regalo más bonito para darle la bienvenida a nuestro pequeño <strong>Samuel</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="invite-footer">
+        <div>Baby Shower de Samuel · 16 · 01 · 2027</div>
+        <button class="replay-btn" id="replay-intro-btn" type="button">Ver apertura otra vez</button>
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  
+</body>
+</html>
