@@ -1132,3 +1132,12 @@
 /* Nombre largo dentro del listón */
 .baby-name{font-size:clamp(1.4rem,7.5vw,2.1rem)}
 .btn-map{display:inline-block;text-decoration:none;cursor:pointer;opacity:1;color:#5E463A;border:1px solid #8A6F5C}
+
+/* Mapa con marco acorde a la invitación */
+.map-frame{box-sizing:border-box;width:100%;margin:6px 0 16px;padding:8px;background:#FAF6F0;border:1.5px solid #CBBAA7;border-radius:90px 90px 22px 22px;box-shadow:0 8px 18px rgba(94,70,58,.14)}
+.map-frame iframe{display:block;width:100%;height:260px;border:0;border-radius:82px 82px 16px 16px;filter:sepia(.28) saturate(.8)}
+
+/* Dirección y mapa, en los tonos de la invitación */
+.venue-address{margin:10px 0 14px;color:#5E463A;font-weight:600;line-height:1.5}
+.map-frame{width:100%;margin:0 0 14px;padding:7px;box-sizing:border-box;background:#FAF6F0;border:1px solid #CBBAA7;border-radius:140px 140px 20px 20px;box-shadow:0 8px 20px rgba(94,70,58,.14)}
+.map-frame iframe{display:block;width:100%;height:270px;border:0;border-radius:133px 133px 14px 14px;filter:sepia(.28) saturate(.8)}

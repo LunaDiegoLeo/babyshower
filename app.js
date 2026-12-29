@@ -3,7 +3,7 @@
        ============================================================ */
     const INVITE_CONFIG = {
       eventName: "Baby Shower de Aram Samuel",
-      eventLocation: "Salón Primavera Terraza & Jardín",
+      eventLocation: "Salón Primavera Terraza & Jardín, Calle San Juan, 38024 Celaya, Gto.",
       // Sábado 16 de enero de 2027, 4:00 PM hora centro de México (UTC-6)
       eventStartISO: "2027-01-16T16:00:00-06:00"
     };
