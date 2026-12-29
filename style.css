@@ -1128,3 +1128,7 @@
 .dino-card-svg,.triceratops-svg,.bronto-svg,.stego-svg,.holder-dino-head-svg{filter:drop-shadow(0 7px 6px rgba(60,45,35,.22))}
 .music-btn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10000;padding:9px 14px;border:1px solid #CBBAA7;border-radius:99px;background:#FAF6F0;color:#5E463A;font:600 .8rem Quicksand,sans-serif}
 .music-btn[hidden]{display:none}
+
+/* Nombre largo dentro del listón */
+.baby-name{font-size:clamp(1.4rem,7.5vw,2.1rem)}
+.btn-map{display:inline-block;text-decoration:none;cursor:pointer;opacity:1;color:#5E463A;border:1px solid #8A6F5C}

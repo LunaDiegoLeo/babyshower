@@ -2,10 +2,10 @@
        CONFIGURACIÓN RÁPIDA
        ============================================================ */
     const INVITE_CONFIG = {
-      eventName: "Baby Shower de Samuel",
-      eventLocation: "Por confirmar",
-      // Sábado 16 de enero de 2027, 3:00 PM hora centro de México (UTC-6)
-      eventStartISO: "2027-01-16T15:00:00-06:00"
+      eventName: "Baby Shower de Aram Samuel",
+      eventLocation: "Salón Primavera Terraza & Jardín",
+      // Sábado 16 de enero de 2027, 4:00 PM hora centro de México (UTC-6)
+      eventStartISO: "2027-01-16T16:00:00-06:00"
     };
 
     /* --- CONFETI PASTEL EN LA PALETA --- */
@@ -166,7 +166,7 @@
     function updateCountdown() {
       const diff = targetDate - Date.now();
       if (diff <= 0) {
-        cdLabel.textContent = "¡Hoy celebramos la llegada de Samuel!";
+        cdLabel.textContent = "¡Hoy celebramos la llegada de Aram Samuel!";
         cdGrid.style.display = "none";
         return;
       }
@@ -196,7 +196,7 @@
         "DTEND:20270117T013000Z",
         `SUMMARY:${INVITE_CONFIG.eventName}`,
         `LOCATION:${INVITE_CONFIG.eventLocation}`,
-        "DESCRIPTION:¡Te esperamos para celebrar juntos la llegada de Samuel! Comida/taquiza de 3:00 a 5:30 PM y dinámicas a las 6:00 PM.",
+        "DESCRIPTION:¡Te esperamos para celebrar juntos la llegada de Aram Samuel! Comida/taquiza de 4:00 a 6:00 PM y dinámicas a las 6:30 PM.",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -212,66 +212,27 @@
       URL.revokeObjectURL(url);
     });
 
-/* --- CANCIÓN DE CUNA ("Estrellita"), alegre tipo cajita musical --- */
+/* --- CANCIÓN DE CUNA (archivo musica.mp3) --- */
 (() => {
   const btn = document.getElementById("music-btn");
-  // Melodía aguda como cajita musical (Hz)
-  const F = { c:523.25, d:587.33, e:659.25, f:698.46, g:783.99, a:880 };
-  // Acordes del acompañamiento en arpegio
-  const CH = { C:[261.63,329.63,392,329.63], F:[261.63,349.23,440,349.23], G:[246.94,293.66,392,293.66] };
-  // Cada compás: dos notas de melodía (o una larga) + su acorde
-  const A = ["ccC","ggC","aaF","gC","ffF","eeC","ddG","cC"];
-  const B = ["ggC","ffF","eeC","dG"];
-  const song = [...A, ...B, ...B, ...A];
-  const BEAT = 0.46;
-  let ac, out, next = 0, muted = false;
+  const song = new Audio("musica.mp3");
+  song.loop = true;
+  song.volume = 0.6; // 0 a 1
+  let muted = false;
 
-  function note(freq, t, vol, length) {
-    // Tono principal y un armónico que da el "tilín" de campanita
-    [[1, 1, 1], [3, 0.12, 0.35]].forEach(([mult, v, l]) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.value = freq * mult;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol * v, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + length * l);
-      o.connect(g).connect(out);
-      o.start(t);
-      o.stop(t + length * l + 0.05);
-    });
-  }
-  function schedule() {
-    if (ac.currentTime < next - 1) return;
-    let t = Math.max(next, ac.currentTime + 0.1);
-    for (const bar of song) {
-      const melody = bar.slice(0, -1), chord = CH[bar.slice(-1)];
-      [...melody].forEach((n, k) => note(F[n], t + k * BEAT, 1, melody.length === 1 ? 2 : 1.3));
-      chord.forEach((f, k) => note(f, t + (k * BEAT) / 2, 0.28, 1));
-      t += BEAT * 2;
-    }
-    next = t + BEAT;
-  }
+  const play = () => { if (!muted) song.play().catch(() => {}); };
   function start() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!ac) {
-      ac = new AC();
-      out = ac.createGain();
-      out.gain.value = 0.22; // volumen suave
-      out.connect(ac.destination);
-      setInterval(schedule, 300);
-    }
-    if (!muted) ac.resume();
-    schedule();
     btn.hidden = false;
+    play();
   }
   document.getElementById("open-egg-btn").addEventListener("click", start);
   document.getElementById("open-cta-btn").addEventListener("click", start);
   btn.addEventListener("click", () => {
     muted = !muted;
-    muted ? ac.suspend() : ac.resume();
+    muted ? song.pause() : play();
     btn.textContent = muted ? "♪ Activar música" : "♪ Silenciar";
   });
   document.addEventListener("visibilitychange", () => {
-    if (ac) document.hidden || muted ? ac.suspend() : ac.resume();
+    if (!btn.hidden) document.hidden ? song.pause() : play();
   });
 })();
