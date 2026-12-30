@@ -1141,3 +1141,21 @@
 .venue-address{margin:10px 0 14px;color:#5E463A;font-weight:600;line-height:1.5}
 .map-frame{width:100%;margin:0 0 14px;padding:7px;box-sizing:border-box;background:#FAF6F0;border:1px solid #CBBAA7;border-radius:140px 140px 20px 20px;box-shadow:0 8px 20px rgba(94,70,58,.14)}
 .map-frame iframe{display:block;width:100%;height:270px;border:0;border-radius:133px 133px 14px 14px;filter:sepia(.28) saturate(.8)}
+
+/* ---------- Galería: polaroid deslizable ---------- */
+.gallery-section{margin-top:40px;text-align:center}
+.gallery-title{font-family:Fraunces,serif;color:#5E463A;font-size:1.5rem;margin:4px 0 6px;padding:0 16px}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 17% 26px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;transform:scale(.82);opacity:.5;transition:transform .35s,opacity .35s}
+.slide.on{transform:scale(1);opacity:1}
+.polaroid{position:relative;box-sizing:border-box;padding:10px 10px 38px;background:#FFFDF9;border-radius:6px;box-shadow:0 8px 18px rgba(94,70,58,.18)}
+.polaroid::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:24px;margin-left:-43px;background:rgba(159,183,154,.65);transform:rotate(-3deg)}
+.polaroid:nth-child(even)::before{background:rgba(163,190,212,.7);transform:rotate(4deg)}
+.polaroid::after{content:"♡";position:absolute;bottom:7px;left:0;right:0;color:#B99A86;font-size:1.2rem}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#EFE7DC}
+.gallery-dots{display:flex;justify-content:center;align-items:center}
+.gallery-dots button{width:26px;height:26px;padding:0;border:0;background:radial-gradient(circle,#D8CDBD 4px,transparent 5px);color:#8A6F5C;font-size:1.35rem;line-height:1;cursor:pointer}
+.gallery-dots button.on{background:none}
+.gallery-dots button.on::before{content:"\2665\FE0E"}
+.gallery-hint{margin:6px 0 0;font-size:.82rem;color:#8A6F5C}

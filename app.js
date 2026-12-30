@@ -236,3 +236,32 @@
     if (!btn.hidden) document.hidden ? song.pause() : play();
   });
 })();
+
+/* --- GALERÍA: la foto del centro crece y su punto es un corazón --- */
+(() => {
+  const track = document.getElementById("gallery-track");
+  const dots = document.getElementById("gallery-dots");
+  const slides = [...track.children];
+  let current = 0;
+
+  const offset = (el) => {
+    const t = track.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return r.left + r.width / 2 - (t.left + t.width / 2);
+  };
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Ver foto ${i + 1}`);
+    b.addEventListener("click", () => track.scrollBy({ left: offset(s), behavior: "smooth" }));
+    dots.appendChild(b);
+  });
+  function mark() {
+    slides.forEach((s, i) => {
+      if (Math.abs(offset(s)) < Math.abs(offset(slides[current]))) current = i;
+    });
+    slides.forEach((s, i) => s.classList.toggle("on", i === current));
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", i === current));
+  }
+  track.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
